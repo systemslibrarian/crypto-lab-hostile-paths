@@ -1,0 +1,42 @@
+{
+  "checkedUtc": "2026-12-21T14:59:49.071767+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1145/138027.138036",
+      "crossrefDoi": "10.1145/138027.138036",
+      "title": "Perfectly secure message transmission",
+      "crossrefTitle": ["Perfectly secure message transmission"],
+      "authors": ["Danny Dolev", "Cynthia Dwork", "Orli Waarts", "Moti Yung"],
+      "editors": [],
+      "year": 1993,
+      "publisher": "Association for Computing Machinery (ACM)",
+      "venue": "Journal of the ACM 40(1), pp. 17–47",
+      "crossrefPages": "17-47",
+      "officialSource": "https://research.google/pubs/perfectly-secure-message-transmission/",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/138027.138036",
+      "catalogId": "CL3921",
+      "catalogRowAtCheck": 4179,
+      "citation": "Danny Dolev, Cynthia Dwork, Orli Waarts, Moti Yung. Perfectly secure message transmission. Journal of the ACM 40(1), pp. 17–47, 1993.",
+      "editionNote": "The journal edition is cited by year only: Crossref gives January 2, 1993, while the author institution gives February 1. Both agree on 1993, volume 40(1), pp. 17–47 and DOI."
+    },
+    {
+      "catalogId": "CL3920",
+      "catalogRowAtCheck": 4178,
+      "doi": "10.1145/359168.359176",
+      "title": "How to share a secret",
+      "authors": ["Adi Shamir"],
+      "year": 1979,
+      "publisher": "Association for Computing Machinery (ACM)",
+      "venue": "Communications of the ACM",
+      "volume": "22",
+      "issue": "11",
+      "crossrefPages": "612-613",
+      "officialSource": "https://dl.acm.org/doi/10.1145/359168.359176",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/359168.359176",
+      "repositorySource": "https://dspace.mit.edu/entities/publication/91c51bfc-5678-409c-80c5-44ce8fcdbadf",
+      "editionNote": "The DOI identifies the November 1979 CACM article, pages 612–613. The MIT repository provides a separate May 1979 technical memo, MIT-LCS-TM-134, used only to corroborate title and author; no publisher-PDF equivalence inferred.",
+      "publisherLandingStatus": "Unavailable through the browsing tool; publisher-deposited Crossref metadata verified."
+    }
+  ]
+}

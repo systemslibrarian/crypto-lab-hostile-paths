@@ -227,3 +227,14 @@ God.” — 1 Corinthians 10:31_
 ## Research review extension 31 October 2026
 
 R20261031-13: A separately labeled broken polynomial-CRT construction enumerates all 16 coalitions over all 625 dealer choices in F5. All public helpers are part of the view. Single-member reconstruction is checked by a separate algebraic derivation for every dealer choice. This is not a repair or break of the existing PSMT or Shamir demonstrations.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Perfectly secure message transmission.** Danny Dolev, Cynthia Dwork, Orli Waarts, Moti Yung. Perfectly secure message transmission. Journal of the ACM 40(1), pp. 17–47, 1993. [doi:10.1145/138027.138036](https://doi.org/10.1145/138027.138036). The 1993 journal publication defining the secure-message-transmission setting.
+- **Secret-sharing component.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). The original Shamir secret-sharing construction.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

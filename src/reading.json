@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.1145/138027.138036",
+    "citation": "Danny Dolev, Cynthia Dwork, Orli Waarts, Moti Yung. Perfectly secure message transmission. Journal of the ACM 40(1), pp. 17–47, 1993.",
+    "catalogId": "CL3921",
+    "checkedUtc": "2026-12-21",
+    "label": "Perfectly secure message transmission",
+    "note": "The 1993 journal publication defining the secure-message-transmission setting."
+  },
+  {
+    "label": "Secret-sharing component",
+    "citation": "Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613.",
+    "doi": "10.1145/359168.359176",
+    "catalogId": "CL3920",
+    "checkedUtc": "2026-12-21",
+    "note": "The original Shamir secret-sharing construction."
+  }
+]
