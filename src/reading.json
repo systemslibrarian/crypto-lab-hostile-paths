@@ -29,7 +29,7 @@
     "doi": "10.1007/3-540-47721-7_20",
     "catalogId": "CL14688",
     "checkedUtc": "2026-12-23",
-    "note": "Secret sharing when participants cheat by handing in false shares at reconstruction, the weakness the lab's naive receiver shows: one changed path value among the first t+1 makes plain interpolation release a wrong secret."
+    "note": "Secret sharing in the presence of cheaters, the problem the lab's naive receiver meets on hostile paths: one changed path value among the first t+1 makes plain interpolation release a wrong secret."
   },
   {
     "label": "The one-round construction this lab executes",
@@ -45,7 +45,7 @@
     "doi": "10.1007/978-3-662-53641-4_12",
     "catalogId": "CL20470",
     "checkedUtc": "2026-12-23",
-    "note": "A two-round protocol for n = 2t+1 parallel two-way channels with lower communication than earlier ones: the interactive construction behind the planner's 2t+1 boundary, which the page names but does not execute."
+    "note": "A two-round protocol for n = 2t+1 parallel two-way channels with lower communication than earlier ones: a concrete interactive protocol at the 2t+1 boundary the planner takes from Dolev et al., which the page names but does not execute."
   },
   {
     "label": "Cryptanalysis of a CRT-based compartmented scheme",
