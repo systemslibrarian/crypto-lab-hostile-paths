@@ -238,15 +238,6 @@ function ambiguityMarkup(): string {
 
 function shell(): string {
   return `
-    <section class="hero" aria-labelledby="title">
-      <p class="eyebrow">L-R-10 · information-theoretic security</p>
-      <h1 id="title">Hostile Paths</h1>
-      <p class="lede">Send one field symbol privately and reliably even when a computationally unbounded adversary owns whole paths. The construction combines Shamir privacy with Reed–Solomon error correction; merely splitting a secret is not enough.</p>
-      <div class="assumption-strip" aria-label="Selected model assumptions">
-        <span>synchronous</span><span>static Byzantine paths</span><span>private authenticated channels</span><span>honest endpoints</span><span>GF(257)</span>
-      </div>
-    </section>
-
     <section class="panel" id="scenario" aria-labelledby="scenario-title">
       <div class="section-heading">
         <div><p class="eyebrow">1 · set the model</p><h2 id="scenario-title">Topology, rounds, and path actions</h2></div>
@@ -274,13 +265,13 @@ function shell(): string {
       <div id="evidence-body"></div>
     </section>
 
-    <section class="panel" aria-labelledby="boundary-title">
+    <section class="panel" id="boundary" aria-labelledby="boundary-title">
       <p class="eyebrow">2 · falsify the shortcut</p>
       <h2 id="boundary-title">Why 2t+1 paths do not suffice in one round</h2>
       ${ambiguityMarkup()}
     </section>
 
-    <section class="panel split" aria-labelledby="model-title">
+    <section class="panel split" id="claims" aria-labelledby="model-title">
       <div>
         <p class="eyebrow">3 · read the claim precisely</p>
         <h2 id="model-title">What the executable protocol establishes</h2>
@@ -297,7 +288,7 @@ function shell(): string {
       </div>
     </section>
 
-    <section class="panel" aria-labelledby="sources-title">
+    <section class="panel" id="primary-sources" aria-labelledby="sources-title">
       <p class="eyebrow">4 · sources and limits</p>
       <h2 id="sources-title">Primary construction record</h2>
       <ul class="sources">

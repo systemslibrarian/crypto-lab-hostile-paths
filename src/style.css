@@ -13,6 +13,7 @@
   --surface: #0d202b;
   --surface-2: #122c39;
   --line: #4c7486;
+  --control-border: #789aaa;
   --text: #f4f9fb;
   --muted: #c0d3dc;
   --accent: #63e6d3;
@@ -135,15 +136,185 @@ button:hover {
   background: #20525c;
 }
 
-main {
+/*
+ * One content column for the hero, the exhibit strip, <main> and the end of
+ * the page (Further reading, Related demos, the verse), so all of them share
+ * the same left and right edges.
+ */
+.page-column {
   width: min(76rem, calc(100% - 2rem));
   margin: 0 auto;
-  padding: clamp(2rem, 5vw, 5rem) 0 5rem;
 }
 
-.hero {
-  max-width: 61rem;
-  padding: clamp(1rem, 3vw, 2.4rem) 0 clamp(2rem, 5vw, 4rem);
+main {
+  padding: 0;
+}
+
+/* ---- hero ---- */
+.cl-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(1rem, 4vw, 3rem);
+  margin: clamp(1rem, 3vw, 2rem) 0 1.25rem;
+  border-bottom: 1px solid var(--line);
+  padding: 1.25rem 0 1.5rem;
+}
+
+.cl-hero-main {
+  flex: 1 1 22rem;
+  min-width: min(100%, 20rem);
+}
+
+.cl-hero-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.8vw, 2.7rem);
+  line-height: 1.1;
+}
+
+.cl-hero-sub {
+  margin: 0.4rem 0 0;
+  color: var(--accent);
+  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+}
+
+.cl-hero-desc {
+  margin: 0.55rem 0 0;
+  max-width: 64ch;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cl-hero-why {
+  flex: 0 1 min(40%, 26rem);
+  min-width: min(100%, 15rem);
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--accent) 8%, var(--surface));
+  padding: 0.85rem 1.05rem;
+}
+
+.cl-hero-why-label {
+  display: block;
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.cl-hero-why-text {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .cl-hero {
+    flex-direction: column;
+  }
+
+  .cl-hero-main {
+    flex-basis: auto;
+    min-width: 0;
+  }
+
+  .cl-hero-why {
+    flex-basis: auto;
+    width: 100%;
+  }
+}
+
+/* ---- exhibit strip ---- */
+/* --strip-line is the cell boundary: the lab's control-border colour, which
+   reaches 3:1 against the page background and against a cell, hovered or not.
+   Each cell draws its own top and left line; the list draws the right and
+   bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip {
+  --strip-line: var(--control-border);
+  margin: 1.25rem 0;
+}
+
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.exhibit-strip > ol > li {
+  display: flex;
+}
+
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  margin: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  cursor: pointer;
+  padding: 0.65rem 0.7rem;
+  min-height: 3.25rem;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+}
+
+.exhibit-strip-num {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.exhibit-strip-item:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  color: var(--text);
+}
+
+.exhibit-strip-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.exhibit-strip-item[aria-current="true"] {
+  border-bottom-color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .exhibit-strip > ol {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The strip's targets: clear of the page edge when a strip link scrolls to
+   them. The top bar is not sticky, so nothing covers them. */
+main > section {
+  scroll-margin-top: 1rem;
 }
 
 h1,
@@ -151,13 +322,6 @@ h2,
 h3,
 p {
   overflow-wrap: anywhere;
-}
-
-h1 {
-  margin: 0.2rem 0 1rem;
-  font-size: clamp(2.8rem, 9vw, 6.7rem);
-  line-height: 0.93;
-  letter-spacing: -0.055em;
 }
 
 h2 {
@@ -176,12 +340,6 @@ li {
   line-height: 1.62;
 }
 
-.lede {
-  max-width: 52rem;
-  color: #d5e8ef;
-  font-size: clamp(1.05rem, 2.2vw, 1.33rem);
-}
-
 .eyebrow {
   margin: 0;
   color: var(--accent);
@@ -195,7 +353,7 @@ li {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
 }
 
 .assumption-strip span,
@@ -521,7 +679,7 @@ code {
 }
 
 @media (max-width: 520px) {
-  main {
+  .page-column {
     width: min(100% - 1rem, 76rem);
   }
 
@@ -614,33 +772,89 @@ code {
   }
 }
 
+/* ---- the end of the page: Further reading, Related demos, the verse ---- */
 #further-reading,
-#further-reading * {
+.related-demos,
+.scripture-footer {
   box-sizing: border-box;
 }
+
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface);
-  color: var(--text);
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+#further-reading h2,
+.related-demos h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+#further-reading > p {
+  margin: 0 0 0.85rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+#further-reading ul {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+#further-reading li {
+  line-height: 1.55;
   overflow-wrap: anywhere;
 }
-#further-reading h2 {
-  margin-top: 0;
+
+.related-demos {
+  margin: 0 0 1.5rem;
 }
-#further-reading ul {
-  padding-left: 1.25rem;
-  list-style: disc;
+
+.related-demos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-#further-reading li + li {
-  margin-top: 0.9rem;
+
+.related-demos a {
+  display: inline-block;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  color: var(--accent);
+  text-decoration: none;
 }
-#further-reading a {
-  color: var(--text);
+
+.related-demos a:hover,
+.related-demos a:focus-visible {
+  border-color: var(--accent);
   text-decoration: underline;
-  text-underline-offset: 0.12em;
+}
+
+.scripture-footer {
+  margin: 0;
+  border-top: 1px solid var(--line);
+  padding: 1.25rem 0 2.5rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.scripture-footer p {
+  margin: 0.35rem 0;
+  line-height: 1.55;
+}
+
+@media (max-width: 480px) {
+  #further-reading {
+    padding: 1rem 0.9rem 0.85rem;
+  }
 }

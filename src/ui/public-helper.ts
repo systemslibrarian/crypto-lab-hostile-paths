@@ -6,6 +6,7 @@ import {
 
 export function buildPublicHelperPanel(): HTMLElement {
   const panel = document.createElement("section");
+  panel.id = "public-helper";
   panel.setAttribute("aria-labelledby", "public-helper-heading");
   const fixture = helperFixture();
   panel.innerHTML = `<h2 id="public-helper-heading">A separate broken construction: count every public helper</h2>

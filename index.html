@@ -30,12 +30,77 @@
         >
       </nav>
     </header>
-    <main id="main"></main>
-    <!-- The end of the page: Further reading and Related demos, written by scripts/reading-sync.mjs
-       (npm run reading:write). Prettier leaves this block as written, so
-       npm run reading:check and format:check agree. -->
-    <!-- prettier-ignore -->
-    <div class="page-end">
+    <div class="page-column">
+      <div class="cl-hero">
+        <div class="cl-hero-main">
+          <h1 class="cl-hero-title" id="title">Hostile Paths</h1>
+          <p class="cl-hero-sub">
+            Information-theoretic security · Shamir privacy · Reed–Solomon
+            correction
+          </p>
+          <p class="cl-hero-desc">
+            Send one field symbol privately and reliably even when a
+            computationally unbounded adversary owns whole paths.
+          </p>
+          <div class="assumption-strip" aria-label="Selected model assumptions">
+            <span>synchronous</span><span>static Byzantine paths</span
+            ><span>private authenticated channels</span
+            ><span>honest endpoints</span><span>GF(257)</span>
+          </div>
+        </div>
+        <aside class="cl-hero-why" aria-label="Why it matters">
+          <span class="cl-hero-why-label">WHY IT MATTERS</span>
+          <p class="cl-hero-why-text">
+            Secret sharing alone hides a message from up to t observers, but it
+            does not survive active paths: one changed share can make a naive
+            receiver release the wrong secret. The construction combines Shamir
+            privacy with Reed–Solomon error correction; merely splitting a
+            secret is not enough.
+          </p>
+        </aside>
+      </div>
+
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li>
+            <a class="exhibit-strip-item" href="#scenario"
+              ><span class="exhibit-strip-num" aria-hidden="true">01</span> Set
+              the model</a
+            >
+          </li>
+          <li>
+            <a class="exhibit-strip-item" href="#boundary"
+              ><span class="exhibit-strip-num" aria-hidden="true">02</span>
+              Falsify the shortcut</a
+            >
+          </li>
+          <li>
+            <a class="exhibit-strip-item" href="#claims"
+              ><span class="exhibit-strip-num" aria-hidden="true">03</span> Read
+              the claim precisely</a
+            >
+          </li>
+          <li>
+            <a class="exhibit-strip-item" href="#primary-sources"
+              ><span class="exhibit-strip-num" aria-hidden="true">04</span>
+              Sources and limits</a
+            >
+          </li>
+          <li>
+            <a class="exhibit-strip-item" href="#public-helper"
+              ><span class="exhibit-strip-num" aria-hidden="true">05</span>
+              Count every public helper</a
+            >
+          </li>
+        </ol>
+      </nav>
+
+      <main id="main"></main>
+      <!-- The end of the page: Further reading and Related demos, written by scripts/reading-sync.mjs
+         (npm run reading:write), then the verse. Prettier leaves this block as written, so
+         npm run reading:check and format:check agree. -->
+      <!-- prettier-ignore -->
+      <div class="page-end">
     <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
@@ -68,6 +133,11 @@
   </nav>
 
 <!-- END GENERATED RELATED DEMOS -->
+
+    <footer class="scripture-footer">
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+    </footer>
+      </div>
     </div>
 
     <script type="module" src="/src/main.ts"></script>
