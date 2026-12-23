@@ -14,5 +14,45 @@
     "catalogId": "CL3920",
     "checkedUtc": "2026-12-21",
     "note": "The original Shamir secret-sharing construction."
+  },
+  {
+    "label": "Shamir shares as a Reed–Solomon codeword",
+    "citation": "Robert J. McEliece, Dilip V. Sarwate. On sharing secrets and Reed-Solomon codes. Communications of the ACM 24(9), 1981, pp. 583–584.",
+    "doi": "10.1145/358746.358762",
+    "catalogId": "CL19004",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that Shamir's scheme is closely related to Reed–Solomon codes, so Reed–Solomon decoding algorithms extend Shamir's method: the step this lab's receiver takes when it decodes every delivered path value instead of interpolating the first t+1."
+  },
+  {
+    "label": "Cheaters in secret sharing",
+    "citation": "Martin Tompa, Heather Woll. How to share a secret with cheaters. Advances in Cryptology — CRYPTO ’86, Springer, 1987, pp. 261–265.",
+    "doi": "10.1007/3-540-47721-7_20",
+    "catalogId": "CL14688",
+    "checkedUtc": "2026-12-23",
+    "note": "Secret sharing when participants cheat by handing in false shares at reconstruction, the weakness the lab's naive receiver shows: one changed path value among the first t+1 makes plain interpolation release a wrong secret."
+  },
+  {
+    "label": "The one-round construction this lab executes",
+    "citation": "Matthias Fitzi, Matthew Franklin, Juan Garay, S. Harsha Vardhan. Towards optimal and efficient perfectly secure message transmission. Theory of Cryptography (TCC 2007), Springer, 2007, pp. 311–322.",
+    "doi": "10.1007/978-3-540-70936-7_17",
+    "catalogId": "CL16810",
+    "checkedUtc": "2026-12-23",
+    "note": "The explicit one-round Reed–Solomon construction with Welch–Berlekamp decoding (section 3 and Figure 2) that the page runs in its single-symbol n = 3t+1 form; the paper's general scheme carries n − 3t message symbols per transmission for the optimal rate, which this lab does not claim."
+  },
+  {
+    "label": "Two-round PSMT at n = 2t+1",
+    "citation": "Gabriele Spini, Gilles Zémor. Perfectly secure message transmission in two rounds. Theory of Cryptography (TCC 2016-B), Springer, 2016, pp. 286–304.",
+    "doi": "10.1007/978-3-662-53641-4_12",
+    "catalogId": "CL20470",
+    "checkedUtc": "2026-12-23",
+    "note": "A two-round protocol for n = 2t+1 parallel two-way channels with lower communication than earlier ones: the interactive construction behind the planner's 2t+1 boundary, which the page names but does not execute."
+  },
+  {
+    "label": "Cryptanalysis of a CRT-based compartmented scheme",
+    "citation": "Jian Ding, Zhiyuan Guo, Hongju Li, Yuying Man. Cryptanalysis of a class of ideal secret sharing schemes based on the CRT for polynomial rings. arXiv preprint 2610.06312, 2026.",
+    "doi": "10.48550/arxiv.2610.06312",
+    "catalogId": "ARX-2610.06312v1",
+    "checkedUtc": "2026-12-23",
+    "note": "Exhibits unauthorized subsets that reconstruct the secret in a compartmented scheme built on the CRT for polynomial rings, because its security analysis left some published polynomials out: the broken construction the separate public-helper panel enumerates coalition by coalition."
   }
 ]

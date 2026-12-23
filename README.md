@@ -232,9 +232,28 @@ R20261031-13: A separately labeled broken polynomial-CRT construction enumerates
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Perfectly secure message transmission.** Danny Dolev, Cynthia Dwork, Orli Waarts, Moti Yung. Perfectly secure message transmission. Journal of the ACM 40(1), pp. 17–47, 1993. [doi:10.1145/138027.138036](https://doi.org/10.1145/138027.138036). The 1993 journal publication defining the secure-message-transmission setting.
 - **Secret-sharing component.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). The original Shamir secret-sharing construction.
+- **Shamir shares as a Reed–Solomon codeword.** Robert J. McEliece, Dilip V. Sarwate. On sharing secrets and Reed-Solomon codes. Communications of the ACM 24(9), 1981, pp. 583–584. [doi:10.1145/358746.358762](https://doi.org/10.1145/358746.358762). Shows that Shamir's scheme is closely related to Reed–Solomon codes, so Reed–Solomon decoding algorithms extend Shamir's method: the step this lab's receiver takes when it decodes every delivered path value instead of interpolating the first t+1.
+- **Cheaters in secret sharing.** Martin Tompa, Heather Woll. How to share a secret with cheaters. Advances in Cryptology — CRYPTO ’86, Springer, 1987, pp. 261–265. [doi:10.1007/3-540-47721-7_20](https://doi.org/10.1007/3-540-47721-7_20). Secret sharing when participants cheat by handing in false shares at reconstruction, the weakness the lab's naive receiver shows: one changed path value among the first t+1 makes plain interpolation release a wrong secret.
+- **The one-round construction this lab executes.** Matthias Fitzi, Matthew Franklin, Juan Garay, S. Harsha Vardhan. Towards optimal and efficient perfectly secure message transmission. Theory of Cryptography (TCC 2007), Springer, 2007, pp. 311–322. [doi:10.1007/978-3-540-70936-7_17](https://doi.org/10.1007/978-3-540-70936-7_17). The explicit one-round Reed–Solomon construction with Welch–Berlekamp decoding (section 3 and Figure 2) that the page runs in its single-symbol n = 3t+1 form; the paper's general scheme carries n − 3t message symbols per transmission for the optimal rate, which this lab does not claim.
+- **Two-round PSMT at n = 2t+1.** Gabriele Spini, Gilles Zémor. Perfectly secure message transmission in two rounds. Theory of Cryptography (TCC 2016-B), Springer, 2016, pp. 286–304. [doi:10.1007/978-3-662-53641-4_12](https://doi.org/10.1007/978-3-662-53641-4_12). A two-round protocol for n = 2t+1 parallel two-way channels with lower communication than earlier ones: the interactive construction behind the planner's 2t+1 boundary, which the page names but does not execute.
+- **Cryptanalysis of a CRT-based compartmented scheme.** Jian Ding, Zhiyuan Guo, Hongju Li, Yuying Man. Cryptanalysis of a class of ideal secret sharing schemes based on the CRT for polynomial rings. arXiv preprint 2610.06312, 2026. [doi:10.48550/arxiv.2610.06312](https://doi.org/10.48550/arxiv.2610.06312). Exhibits unauthorized subsets that reconstruct the secret in a compartmented scheme built on the CRT for polynomial rings, because its security analysis left some published polynomials out: the broken construction the separate public-helper panel enumerates coalition by coalition.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Shamir Gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/)
+- [VSS Gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/)
+- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
+- [Consensus Arena](https://systemslibrarian.github.io/crypto-lab-consensus-arena/)
+- [DC-net](https://systemslibrarian.github.io/crypto-lab-dc-net/)
+
+<!-- END GENERATED RELATED DEMOS -->

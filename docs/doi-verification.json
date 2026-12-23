@@ -37,6 +37,74 @@
       "repositorySource": "https://dspace.mit.edu/entities/publication/91c51bfc-5678-409c-80c5-44ce8fcdbadf",
       "editionNote": "The DOI identifies the November 1979 CACM article, pages 612–613. The MIT repository provides a separate May 1979 technical memo, MIT-LCS-TM-134, used only to corroborate title and author; no publisher-PDF equivalence inferred.",
       "publisherLandingStatus": "Unavailable through the browsing tool; publisher-deposited Crossref metadata verified."
+    },
+    {
+      "doi": "10.1145/358746.358762",
+      "title": "On sharing secrets and Reed-Solomon codes",
+      "authors": ["Robert J. McEliece", "Dilip V. Sarwate"],
+      "year": 1981,
+      "venue": "Communications of the ACM 24(9), pp. 583–584",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "catalogId": "CL19004",
+      "citation": "Robert J. McEliece, Dilip V. Sarwate. On sharing secrets and Reed-Solomon codes. Communications of the ACM 24(9), 1981, pp. 583–584.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/358746.358762"
+    },
+    {
+      "doi": "10.1007/3-540-47721-7_20",
+      "title": "How to Share a Secret with Cheaters",
+      "authors": ["Martin Tompa", "Heather Woll"],
+      "year": 1987,
+      "venue": "Advances in Cryptology — CRYPTO ’86, pp. 261–265",
+      "publisher": "Springer",
+      "catalogId": "CL14688",
+      "citation": "Martin Tompa, Heather Woll. How to share a secret with cheaters. Advances in Cryptology — CRYPTO ’86, Springer, 1987, pp. 261–265.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-47721-7_20",
+      "editionNote": "OpenAlex dates this DOI 2007-04-05, the date of the Springer online edition, and the catalog row gives no year or authors; the citation uses the year of the CRYPTO ’86 proceedings, 1987. Title and first author match OpenAlex. OpenAlex has no abstract, so the note stays at the title and the lab's own naive-receiver failure."
+    },
+    {
+      "doi": "10.1007/978-3-540-70936-7_17",
+      "title": "Towards Optimal and Efficient Perfectly Secure Message Transmission",
+      "authors": [
+        "Matthias Fitzi",
+        "Matthew Franklin",
+        "Juan A. Garay",
+        "S. Harsha Vardhan"
+      ],
+      "year": 2007,
+      "venue": "Theory of Cryptography (TCC 2007), pp. 311–322",
+      "publisher": "Springer",
+      "catalogId": "CL16810",
+      "citation": "Matthias Fitzi, Matthew Franklin, Juan Garay, S. Harsha Vardhan. Towards optimal and efficient perfectly secure message transmission. Theory of Cryptography (TCC 2007), Springer, 2007, pp. 311–322.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-70936-7_17",
+      "editionNote": "OpenAlex has no abstract. The note's section 3 and Figure 2 description is the one this lab's README and page already cite from the paper."
+    },
+    {
+      "doi": "10.1007/978-3-662-53641-4_12",
+      "title": "Perfectly Secure Message Transmission in Two Rounds",
+      "authors": ["Gabriele Spini", "Gilles Zémor"],
+      "year": 2016,
+      "venue": "Theory of Cryptography (TCC 2016-B), pp. 286–304",
+      "publisher": "Springer",
+      "catalogId": "CL20470",
+      "citation": "Gabriele Spini, Gilles Zémor. Perfectly secure message transmission in two rounds. Theory of Cryptography (TCC 2016-B), Springer, 2016, pp. 286–304.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-53641-4_12",
+      "editionNote": "The published TCC 2016-B version of arXiv:1608.01909, which the page links. OpenAlex has no abstract for this DOI; the note follows the abstract OpenAlex gives for the arXiv record (https://api.openalex.org/works/doi:10.48550/arxiv.1608.01909), which lists the same pages 286–304."
+    },
+    {
+      "doi": "10.48550/arxiv.2610.06312",
+      "title": "Cryptanalysis of a Class of Ideal Secret Sharing Schemes Based on the CRT for Polynomial Rings",
+      "authors": ["Jian Ding", "Zhiyuan Guo", "Hongju Li", "Yuying Man"],
+      "year": 2026,
+      "venue": "arXiv preprint 2610.06312",
+      "catalogId": "ARX-2610.06312v1",
+      "citation": "Jian Ding, Zhiyuan Guo, Hongju Li, Yuying Man. Cryptanalysis of a class of ideal secret sharing schemes based on the CRT for polynomial rings. arXiv preprint 2610.06312, 2026.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2610.06312",
+      "editionNote": "Preprint DOI: OpenAlex lists no published version. The public-helper panel cites version 1 of this preprint."
     }
   ]
 }

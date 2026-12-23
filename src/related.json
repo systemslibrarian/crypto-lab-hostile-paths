@@ -1,0 +1,7 @@
+[
+  { "id": "shamir-gate", "title": "Shamir Gate" },
+  { "id": "vss-gate", "title": "VSS Gate" },
+  { "id": "otp-vault", "title": "OTP Vault" },
+  { "id": "consensus-arena", "title": "Consensus Arena" },
+  { "id": "dc-net", "title": "DC-net" }
+]
