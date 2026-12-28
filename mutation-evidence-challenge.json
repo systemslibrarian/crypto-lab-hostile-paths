@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-28T02:47:32.119Z",
+  "recordedAt": "2026-12-28T16:16:38.640Z",
   "testFile": "src/challenge",
   "sourceSha256": "761e2138b596d0c559d0de48b323e6edbd0e4c4129a2a8dca445738eee3f5977",
-  "baselineArtifactSha256": "b34cb4b237620c5f21862bca75b1ef98b99d6453d072c83acbbdd6f82f447d63",
-  "restoredArtifactSha256": "b34cb4b237620c5f21862bca75b1ef98b99d6453d072c83acbbdd6f82f447d63",
+  "baselineArtifactSha256": "5e281d5cea2ff2f7b841f3535a29b427bfe197a4a4f1276228f1732795ff224e",
+  "restoredArtifactSha256": "5e281d5cea2ff2f7b841f3535a29b427bfe197a4a4f1276228f1732795ff224e",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "607b230404a9a8520c3df02021bc4931ce4647fca35edbb267955edf7b669562",
+      "artifactSha256": "6611957ae6085bf2057f13dfbbfdc4a51d690faef9b0a3c8879219bb4da02586",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/which-receiver.ts",
-      "artifactSha256": "34cc048bcb389680a0d1545146c5994f20d096c42bae1121256ef458cabefbb7",
+      "artifactSha256": "7f5c82d8724a2bfc1e2c2ec2c37fa3af837c6fdf0372035281b2c2791251666f",
       "failedTest": "is won in fresh games by the right count, and never by counting a drop as a change"
     },
     {
       "name": "a dropped path costs as much as a changed one",
       "file": "src/challenge/which-receiver.ts",
-      "artifactSha256": "41f64f60a6fb7f1d884e214dc79961ca894bbfcbd970efc0fdbd6c8be979007c",
+      "artifactSha256": "935db761c4d2283e544ea415bc9a7a8294cabba196156e81cd9a02d8bfb0f0ea",
       "failedTest": "reproduces every message that was worked out by hand, with the real receivers"
     },
     {
       "name": "the naive receiver takes one value too few",
       "file": "src/challenge/which-receiver.ts",
-      "artifactSha256": "dbb0346cdb4fdbbe03926334ccdbddb347245ce969370dc8bacd166f6d05d667",
+      "artifactSha256": "22dc06d46d15fbbd6ea39db5b7f785416f58b99b4de900fa5acc84f24bfd2424",
       "failedTest": "reproduces every message that was worked out by hand, with the real receivers"
     },
     {
       "name": "the decoder gets only the values of the naive receiver",
       "file": "src/challenge/which-receiver.ts",
-      "artifactSha256": "d6b15151accf177ac978f62591c9b359e0e3c2e17c086934aa3cbc4ae2b615cf",
+      "artifactSha256": "734246c55b392f814903c5e4f27b5882be8ae1827e31c316c5c5c888ab44c3f1",
       "failedTest": "reproduces every message that was worked out by hand, with the real receivers"
     }
   ],

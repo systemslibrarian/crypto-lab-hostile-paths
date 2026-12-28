@@ -199,12 +199,16 @@ function renderEvidence(run: ProtocolRun): string {
           reliabilityKind,
           !run.decoded
             ? "Decoder refused"
-            : correct && oracleAgrees
-              ? "Recovered and independently verified"
-              : "Recovery evidence disagrees",
+            : !correct
+              ? "Wrong message released"
+              : oracleAgrees
+                ? "Recovered and independently verified"
+                : "Recovery evidence disagrees",
           !run.decoded
             ? `The received word is not uniquely decodable within the configured error radius. No message is released.`
-            : `The algebraic decoder found ${run.decoded.correctedErrors} changed value(s); the separately implemented subset oracle ${oracleAgrees ? "agrees" : "does not agree"}. Ground truth is shown only in this teaching verdict.`,
+            : !correct
+              ? `The decoder gave ${decodedSecret}, but the sender sent ${run.input.message}. The attacker changed or dropped more values than the decoder can correct, so the decoder settled on a wrong polynomial. The separately implemented subset oracle ${oracleAgrees ? "makes the same mistake" : "does not agree"}. Ground truth is shown only in this teaching verdict.`
+              : `The algebraic decoder found ${run.decoded.correctedErrors} changed value(s); the separately implemented subset oracle ${oracleAgrees ? "agrees" : "does not agree"}. Ground truth is shown only in this teaching verdict.`,
           "reliability",
         )}
       </article>

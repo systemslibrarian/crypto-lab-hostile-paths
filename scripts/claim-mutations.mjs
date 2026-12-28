@@ -62,7 +62,7 @@ const mutations = [
   {
     name: "modified share delivery",
     file: "src/psmt/protocol.ts",
-    from: "? mod(sent + index + 1)",
+    from: "? mod(sent + 10 * index + 1)",
     to: "? mod(sent)",
     owner:
       "assigns modification, loss, observation and honest paths separately",

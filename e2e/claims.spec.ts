@@ -120,6 +120,21 @@ test("three one-way paths expose ambiguity and withdraw the guarantee", async ({
   ]);
 });
 
+test("too many changed paths give a wrong message, and the page says so", async ({
+  page,
+}) => {
+  await setNumber(page, "modify-count", 3);
+  await run(page);
+  await expect(page.locator("#naive-result")).toHaveText("output 33 (wrong)");
+  await expect(page.locator("#psmt-result")).toHaveText("recovered 33");
+  await expect(page.locator('[data-verdict="reliability"]')).toContainText(
+    "The decoder gave 33, but the sender sent 42.",
+  );
+  await expect(
+    page.locator('[data-verdict="guarantee-withdrawn"]'),
+  ).toBeVisible();
+});
+
 test("two-round feedback shows the 2t+1 theorem boundary but executes no fake protocol", async ({
   page,
 }) => {

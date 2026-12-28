@@ -6,8 +6,10 @@ import {
   applyPathActions,
   buildThreePathAmbiguity,
   classifyFeasibility,
+  decodeWelchBerlekamp,
   deterministicFieldRandom,
   encodeOneRound,
+  interpolatePolynomial,
   runOneRound,
   secureFieldRandom,
   validateProtocolInput,
@@ -165,6 +167,46 @@ describe("one-round PSMT", () => {
     expect(run.withinDeclaredAdversaryBudget).toBe(false);
     expect(run.universalOneRoundGuarantee).toBe(false);
     expect(run.privacy.perfectlyPrivateForRun).toBe(false);
+  });
+
+  it("never shows the sent message for a wrong polynomial, whatever the settings", () => {
+    const luckyNaive: string[] = [];
+    const wrongDecoder: string[] = [];
+    let wrongPolynomials = 0;
+    for (let t = 1; t <= 4; t += 1) {
+      for (let n = t + 1; n <= 16; n += 1) {
+        const { coefficients, shares } = encodeOneRound(42, t, n, () => 10);
+        for (let changed = 1; changed <= n; changed += 1) {
+          for (let dropped = 0; dropped + changed <= n; dropped += 1) {
+            const received = applyPathActions(shares, {
+              modifyCount: changed,
+              dropCount: dropped,
+              observeCount: 0,
+            }).flatMap(({ x, delivered }) =>
+              delivered === null ? [] : [{ x, y: delivered }],
+            );
+            if (received.length <= t) continue;
+            const setting = `t=${t} n=${n} changed=${changed} dropped=${dropped}`;
+            const naive = interpolatePolynomial(received.slice(0, t + 1));
+            if (naive[0] === 42) luckyNaive.push(setting);
+            // The decoder is slower, so it gets the smaller settings only.
+            if (t > 2 || n > 9) continue;
+            const decoded = decodeWelchBerlekamp(received, t);
+            const right = decoded?.coefficients.join() === coefficients.join();
+            const possible = 2 * changed + dropped <= n - (t + 1);
+            if (
+              right !== possible ||
+              (!right && decoded?.coefficients[0] === 42)
+            )
+              wrongDecoder.push(setting);
+            if (decoded && !right) wrongPolynomials += 1;
+          }
+        }
+      }
+    }
+    expect(luckyNaive).toEqual([]);
+    expect(wrongDecoder).toEqual([]);
+    expect(wrongPolynomials).toBeGreaterThan(0);
   });
 
   it("withdraws the universal claim below the one-round 3t+1 threshold", () => {

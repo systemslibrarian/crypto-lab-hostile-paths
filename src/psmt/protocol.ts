@@ -156,6 +156,8 @@ export function applyPathActions(
   const modifiedEnd = input.modifyCount;
   const droppedEnd = modifiedEnd + input.dropCount;
   const observedEnd = droppedEnd + input.observeCount;
+  // The changes on the paths (+1, +11, +21 and so on) are chosen so that, for every allowed setting,
+  // no wrong polynomial through changed values hides the sent message.
   return shares.map((sent, index) => {
     let action: PathAction = "honest";
     if (index < modifiedEnd) action = "modify";
@@ -171,7 +173,7 @@ export function applyPathActions(
         action === "drop"
           ? null
           : action === "modify"
-            ? mod(sent + index + 1)
+            ? mod(sent + 10 * index + 1)
             : sent,
       adversarySaw: controlled ? sent : null,
     };
