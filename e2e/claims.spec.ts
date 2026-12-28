@@ -51,6 +51,7 @@ test("default transcript is a real degree-one word and both decoders recover", a
   await expect(page.locator("#psmt-result")).toHaveText("recovered 42");
   await expect(page.locator("#oracle-result")).toHaveText("recovered 42");
   await expect(page.locator("#bound-left")).toHaveText("2·1 + 0 = 2");
+  await expect(page.locator("#bound-relation")).toHaveText("≤");
   await expect(page.locator("#bound-right")).toHaveText("n − (t+1) = 2");
   await expect(
     page.locator('[data-verdict="universal-guarantee"]'),
@@ -127,6 +128,9 @@ test("too many changed paths give a wrong message, and the page says so", async 
   await run(page);
   await expect(page.locator("#naive-result")).toHaveText("output 33 (wrong)");
   await expect(page.locator("#psmt-result")).toHaveText("recovered 33");
+  await expect(
+    page.locator(".equation").filter({ has: page.locator("#bound-left") }),
+  ).toHaveText("2·3 + 0 = 6 > n − (t+1) = 2");
   await expect(page.locator('[data-verdict="reliability"]')).toContainText(
     "The decoder gave 33, but the sender sent 42.",
   );

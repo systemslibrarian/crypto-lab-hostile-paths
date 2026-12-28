@@ -194,7 +194,7 @@ function renderEvidence(run: ProtocolRun): string {
           <div><dt>Welch–Berlekamp</dt><dd id="psmt-result">${protocolOutcome(run)}</dd></div>
           <div><dt>Independent subset oracle</dt><dd id="oracle-result">${run.oracle ? `recovered ${run.oracle.coefficients[0]}` : "REFUSED"}</dd></div>
         </dl>
-        <p class="equation"><span id="bound-left">2·${run.errorCount} + ${run.erasureCount} = ${run.correctionLeft}</span> ≤ <span id="bound-right">n − (t+1) = ${run.correctionRight}</span></p>
+        <p class="equation"><span id="bound-left">2·${run.errorCount} + ${run.erasureCount} = ${run.correctionLeft}</span> <span id="bound-relation">${run.withinAlgebraicBound ? "≤" : "&gt;"}</span> <span id="bound-right">n − (t+1) = ${run.correctionRight}</span></p>
         ${verdict(
           reliabilityKind,
           !run.decoded
