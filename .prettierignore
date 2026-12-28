@@ -1,2 +1,5 @@
 # The shared Further reading generator, kept byte-identical with the other Crypto Lab labs.
 scripts/reading-sync.mjs
+# The student kit is Python and JSON that both sides read, and the evidence is written by a script.
+python
+mutation-evidence-challenge.json

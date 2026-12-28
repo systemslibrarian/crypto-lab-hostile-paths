@@ -199,6 +199,29 @@ restore the exact source bytes, rebuild to the original digest and pass again.
   pp. 612–613,
   [DOI 10.1145/359168.359176](https://doi.org/10.1145/359168.359176).
 
+## Challenge: Which Receiver Finds the Message?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-hostile-paths/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives                                                                                                    | It must return                                                         |
+| ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| eight messages, each with `t`, the number of paths `n`, and what happens on every path: honest, observe, modify or drop | a list of eight words: `"both"`, `"naive"`, `"decoder"` or `"neither"` |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then hides fresh messages, sends them over these paths, and lets the naive receiver and the Welch-Berlekamp decoder of this page work.
+
+| Program                                               | Predicted wins | Why                                                                                         |
+| ----------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------- |
+| The worked solution                                   | every game     | It looks at the first `t+1` delivered values, and it counts a change twice and a drop once. |
+| The starter, which answers `"neither"` for everything | none           | In every game each of the four words is right at least once.                                |
+| A program that counts a drop as much as a change      | none           | In every game a drop leaves the decoder just enough room.                                   |
+| The best guess without the facts                      | 1 in 40,824    | The answers are drawn first, and the 40,824 possible lists are equally likely.              |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. A receiver finds the message when it finds the sender's whole polynomial, so a lucky number does not count.
+
+The rules of the game are in `src/challenge/which-receiver.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `hostile-paths-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## Build and verify
 
 Node 22, 24, 26 or newer:
@@ -211,6 +234,13 @@ npm run test:claims
 npm run test:a11y
 npm run test:mutations
 ```
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 15 tests of the Python kit, which run with `npm test` and `npm run test:coverage` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 Coverage thresholds for `src/psmt/**` are statements 95, branches 90,
 functions 95 and lines 95. The Pages workflow deploys only after static, unit,

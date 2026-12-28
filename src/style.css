@@ -117,8 +117,9 @@ a:hover {
   font-size: 0.76rem;
 }
 
+/* The Challenge panel brings its own controls and text, so the page's element rules leave it out. */
 .cl-btn,
-button {
+button:where(:not(#challenge *)) {
   min-height: 2.75rem;
   border: 2px solid var(--accent);
   border-radius: 0.65rem;
@@ -132,7 +133,7 @@ button {
 }
 
 .cl-btn:hover,
-button:hover {
+button:hover:where(:not(#challenge *)) {
   background: #20525c;
 }
 
@@ -324,19 +325,19 @@ p {
   overflow-wrap: anywhere;
 }
 
-h2 {
+h2:where(:not(#challenge *)) {
   margin: 0.15rem 0 0.8rem;
   font-size: clamp(1.55rem, 4vw, 2.4rem);
   line-height: 1.08;
 }
 
-h3 {
+h3:where(:not(#challenge *)) {
   margin: 0.25rem 0 0.7rem;
   font-size: 1.25rem;
 }
 
-p,
-li {
+p:where(:not(#challenge *)),
+li:where(:not(#challenge *)) {
   line-height: 1.62;
 }
 
@@ -404,8 +405,8 @@ li {
   font-weight: 750;
 }
 
-input,
-select {
+input:where(:not(#challenge *)),
+select:where(:not(#challenge *)) {
   width: 100%;
   min-height: 2.75rem;
   border: 2px solid #789aaa;
@@ -542,26 +543,26 @@ select {
   border-radius: 0.65rem;
 }
 
-table {
+table:where(:not(#challenge *)) {
   width: 100%;
   border-collapse: collapse;
 }
 
-th,
-td {
+th:where(:not(#challenge *)),
+td:where(:not(#challenge *)) {
   padding: 0.7rem 0.75rem;
   border-bottom: 1px solid #385c6c;
   text-align: left;
 }
 
-th {
+th:where(:not(#challenge *)) {
   background: #173847;
   color: #ffffff;
   font-size: 0.78rem;
   letter-spacing: 0.035em;
 }
 
-td {
+td:where(:not(#challenge *)) {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.84rem;
 }
@@ -610,7 +611,7 @@ tbody tr:last-child td {
 }
 
 .equation,
-code {
+code:where(:not(#challenge *)) {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -622,7 +623,7 @@ code {
   text-align: center;
 }
 
-code {
+code:where(:not(#challenge *)) {
   border-radius: 0.25rem;
   padding: 0.08rem 0.25rem;
   background: #06151d;
@@ -770,6 +771,58 @@ code {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout {
+  margin: 1.25rem 0 0;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+}
+.cl-hero + .challenge-callout a {
+  color: var(--accent);
+  font-weight: 700;
+}
+#challenge {
+  --student-accent: var(--accent);
+  --student-accent-hover: #8cf0e2;
+  --student-accent-ink: #07131b;
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: #173847;
+  --student-border: var(--control-border);
+  --student-border-strong: #8fb1c1;
+  --student-text: var(--text);
+  --student-text-dim: #d3e1e8;
+  --student-text-muted: var(--muted);
+  --student-neutral: var(--muted);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--good);
+  --student-ok-bg: #0c2c20;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn);
+  --student-warning-bg: #2d2612;
+  --student-alarm: var(--bad);
+  --student-alarm-bg: #331a1f;
+  --student-alarm-ink: var(--text);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+#challenge details {
+  padding: 0.8rem 1rem;
+}
+#challenge #student-trace {
+  max-height: 20rem;
+  overflow-y: auto;
 }
 
 /* ---- the end of the page: Further reading, Related demos, the verse ---- */

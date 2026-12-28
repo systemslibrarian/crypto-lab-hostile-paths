@@ -1,0 +1,15 @@
+{
+ "about": "Messages whose answers were worked out by hand from the lab's two rules: the naive receiver interpolates the first t + 1 delivered values, and the decoder needs 2 x changed + dropped to be at most n - (t + 1). The page and the kit both have to reproduce them by sending the message.",
+ "cases": [
+  {"why": "One change at the exact boundary n = 3t + 1. The first two values contain it. 2 x 1 + 0 = 2 and 4 - 2 = 2.", "case": {"t": 1, "n": 4, "paths": ["modify", "honest", "honest", "honest"]}, "answer": "decoder"},
+  {"why": "The same change on the last path. The first two values are right, so both receivers work.", "case": {"t": 1, "n": 4, "paths": ["honest", "honest", "honest", "modify"]}, "answer": "both"},
+  {"why": "Three paths are too few for one change: 2 x 1 = 2 is more than 3 - 2 = 1. The change is late, so the naive receiver is right all the same.", "case": {"t": 1, "n": 3, "paths": ["honest", "honest", "modify"]}, "answer": "naive"},
+  {"why": "The page's own three-path counterexample, with the change among the first two values.", "case": {"t": 1, "n": 3, "paths": ["honest", "modify", "honest"]}, "answer": "neither"},
+  {"why": "Four paths watch and nothing is changed. Watching costs the receivers nothing: 0 is at most 7 - 3 = 4.", "case": {"t": 2, "n": 7, "paths": ["observe", "observe", "observe", "honest", "observe", "honest", "honest"]}, "answer": "both"},
+  {"why": "The first two paths are dropped, so the naive receiver uses paths 3, 4 and 5, and path 5 is changed. 2 x 1 + 2 = 4 and 7 - 3 = 4.", "case": {"t": 2, "n": 7, "paths": ["drop", "drop", "honest", "honest", "modify", "honest", "honest"]}, "answer": "decoder"},
+  {"why": "The same with a third dropped path: 2 x 1 + 3 = 5 is more than 4.", "case": {"t": 2, "n": 7, "paths": ["drop", "drop", "honest", "honest", "modify", "honest", "drop"]}, "answer": "neither"},
+  {"why": "Four dropped paths and no change. Paths 2, 4 and 6 are left, exactly t + 1 = 3 values. 4 is at most 7 - 3 = 4. The guarantee for t = 2 does not cover four hostile paths, but this run works.", "case": {"t": 2, "n": 7, "paths": ["drop", "honest", "drop", "observe", "drop", "honest", "drop"]}, "answer": "both"},
+  {"why": "Five dropped paths leave two values, and three are needed.", "case": {"t": 2, "n": 7, "paths": ["drop", "honest", "drop", "honest", "drop", "drop", "drop"]}, "answer": "neither"},
+  {"why": "Three late changes among ten paths: 2 x 3 + 1 = 7 is more than 10 - 4 = 6. The first four delivered values, from paths 1, 2, 4 and 5, are right.", "case": {"t": 3, "n": 10, "paths": ["honest", "observe", "drop", "honest", "honest", "modify", "honest", "modify", "honest", "modify"]}, "answer": "naive"}
+ ]
+}
